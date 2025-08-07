@@ -1,0 +1,31 @@
+---
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+rules:
+- pattern: "kafka.controller<type=KafkaController, name=(.+)><>Value"
+  name: "kafka_controller_$1"
+- pattern: "kafka.server<type=ReplicaManager, name=(.+)><>Value"
+  name: "kafka_server_replicamanager_$1"
+- pattern: "kafka.server<type=BrokerTopicMetrics, name=(.+)><>Count"
+  name: "kafka_server_brokertopicmetrics_$1_total"
+- pattern: "kafka.network<type=RequestMetrics, name=(.+)><>Count"
+  name: "kafka_network_requestmetrics_$1_total"
+- pattern: "kafka.log<type=Log, name=(.+)><>Value"
+  name: "kafka_log_$1"
+- pattern: "java.lang<type=OperatingSystem><>(.)"
+  name: "java_lang_operatingsystem_$1"
+- pattern: "java.lang<type=Memory><>HeapMemoryUsage"
+  name: "java_lang_memory_heapmemoryusage"
+  value:
+    key: "used"
+  type: "GAUGE"
+- pattern: "kafka.log<type=Log, topic=(.+), partition=(\\d+)><>Value"
+  name: "kafka_log_partition_value"
+  labels:
+    topic: "$1"
+    partition: "$2"
+- pattern: "kafka.cluster<type=Partition, name=UnderReplicated, topic=(.+), partition=(\\d+)><>Value"
+  name: "kafka_cluster_partition_underreplicated"
+  labels:
+    topic: "$1"
+    partition: "$2"
